@@ -4,8 +4,8 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { TopBar } from '@/components/layout/TopBar';
 
 export const metadata: Metadata = {
-  title: 'MB Property Management',
-  description: 'Modern property management platform for Ontario, Canada',
+  title: 'TenantPeak - Property Management',
+  description: 'Modern property management platform for Ontario, Canada. tenantpeak.com',
 };
 
 export default function RootLayout({

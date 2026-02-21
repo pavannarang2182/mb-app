@@ -1,6 +1,8 @@
-# MB Property Management Platform
+# TenantPeak - Property Management Platform
 
-A modern, high-performance property management platform built for mid-market property managers in Ontario, Canada. Inspired by Yardi's depth with a streamlined UX/UI similar to DoorLoop.
+**tenantpeak.com** - A modern, high-performance property management SaaS platform built for mid-market property managers in Ontario, Canada. One API to connect to any website. Polar bear approved.
+
+Inspired by Yardi's depth with a streamlined UX/UI similar to DoorLoop.
 
 ## Tech Stack
 

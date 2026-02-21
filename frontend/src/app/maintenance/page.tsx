@@ -469,13 +469,13 @@ export default function MaintenancePage() {
             placeholder="Search work orders..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-colors focus:border-brand-300 focus:ring-2 focus:ring-brand-100"
+            className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-colors focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
           />
         </div>
         <select
           value={priorityFilter}
           onChange={(e) => setPriorityFilter(e.target.value)}
-          className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none transition-colors focus:border-brand-300 focus:ring-2 focus:ring-brand-100"
+          className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none transition-colors focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
         >
           <option value="all">All Priorities</option>
           <option value="emergency">Emergency</option>
@@ -486,7 +486,7 @@ export default function MaintenancePage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none transition-colors focus:border-brand-300 focus:ring-2 focus:ring-brand-100"
+          className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none transition-colors focus:border-sky-300 focus:ring-2 focus:ring-sky-100"
         >
           <option value="all">All Statuses</option>
           <option value="open">Open</option>

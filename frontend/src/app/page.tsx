@@ -6,6 +6,7 @@ import { OccupancyChart } from '@/components/dashboard/OccupancyChart';
 import { DelinquencyTable } from '@/components/dashboard/DelinquencyTable';
 import { MaintenanceSummary } from '@/components/dashboard/MaintenanceSummary';
 import { RevenueChart } from '@/components/dashboard/RevenueChart';
+import { PolarBear } from '@/components/common/PolarBear';
 import type { DashboardOverview, RevenueDataPoint } from '@/types';
 
 // Demo data for initial rendering (before API connection)
@@ -123,16 +124,21 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      {/* Page Header */}
+      {/* Page Header with Bear greeting */}
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Portfolio overview for February 2026
-          </p>
+        <div className="flex items-center gap-4">
+          <PolarBear mood="waving" size="sm" />
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">
+              Welcome back to Tenant<span className="text-sky-600">Peak</span>!
+            </h1>
+            <p className="mt-1 text-sm text-gray-500">
+              Your portfolio is looking cool today. Here&apos;s your February 2026 overview.
+            </p>
+          </div>
         </div>
         <div className="flex gap-3">
-          <select className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+          <select className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500">
             <option value="">All Properties</option>
             <option value="1">Bayview Towers</option>
             <option value="2">Harbour Landing</option>

@@ -24,7 +24,7 @@ export function RevenueChart({ data }: { data: RevenueDataPoint[] }) {
       <div className="mb-6 flex items-center justify-between">
         <h3 className="text-base font-semibold text-gray-900">Revenue Collected</h3>
         <div className="flex gap-2">
-          <button className="rounded-md bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
+          <button className="rounded-md bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700">
             12M
           </button>
           <button className="rounded-md px-3 py-1 text-xs font-medium text-gray-500 hover:bg-gray-100">
@@ -58,7 +58,7 @@ export function RevenueChart({ data }: { data: RevenueDataPoint[] }) {
                 {/* Bar */}
                 <div className="w-full flex-1 flex items-end">
                   <div
-                    className="w-full rounded-t-md bg-brand-500 transition-all duration-300 hover:bg-brand-600"
+                    className="w-full rounded-t-md bg-sky-500 transition-all duration-300 hover:bg-sky-600"
                     style={{ height: `${Math.max(height, 2)}%` }}
                   />
                 </div>

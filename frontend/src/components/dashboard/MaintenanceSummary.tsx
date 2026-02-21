@@ -41,7 +41,7 @@ export function MaintenanceSummary({ data }: { data: MaintenanceData }) {
     <div className="card">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-base font-semibold text-gray-900">Active Maintenance</h3>
-        <button className="text-sm font-medium text-brand-600 hover:text-brand-700">
+        <button className="text-sm font-medium text-sky-600 hover:text-sky-700">
           View all
         </button>
       </div>

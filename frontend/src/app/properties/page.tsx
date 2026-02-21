@@ -166,7 +166,7 @@ function PropertyCard({ property }: { property: Property }) {
       {/* Header row: name + type badge */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
             <BuildingIcon />
           </div>
           <h3 className="text-base font-semibold text-gray-900">{property.name}</h3>

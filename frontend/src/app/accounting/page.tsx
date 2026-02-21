@@ -611,7 +611,7 @@ export default function AccountingPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`whitespace-nowrap border-b-2 px-1 py-3 text-sm font-medium transition-colors ${
                 activeTab === tab.key
-                  ? 'border-brand-500 text-brand-600'
+                  ? 'border-sky-500 text-sky-600'
                   : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
               }`}
             >

@@ -9,6 +9,8 @@ const tenantRoutes = require('./routes/tenants');
 const accountingRoutes = require('./routes/accounting');
 const maintenanceRoutes = require('./routes/maintenance');
 const dashboardRoutes = require('./routes/dashboard');
+const apiKeyRoutes = require('./routes/apiKeys');
+const apiKeyAuth = require('./middleware/apiKeyAuth');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -22,15 +24,28 @@ app.use(express.json({ limit: '10mb' }));
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    service: 'TenantPeak API',
+    version: '1.0.0',
+    timestamp: new Date().toISOString(),
+  });
 });
 
-// Routes
+// Internal routes (session-based auth in production)
 app.use('/api/properties', propertyRoutes);
 app.use('/api/tenants', tenantRoutes);
 app.use('/api/accounting', accountingRoutes);
 app.use('/api/maintenance', maintenanceRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/api-keys', apiKeyRoutes);
+
+// External API routes (API key auth) - single API for customer websites
+app.use('/api/v1/properties', apiKeyAuth, propertyRoutes);
+app.use('/api/v1/tenants', apiKeyAuth, tenantRoutes);
+app.use('/api/v1/accounting', apiKeyAuth, accountingRoutes);
+app.use('/api/v1/maintenance', apiKeyAuth, maintenanceRoutes);
+app.use('/api/v1/dashboard', apiKeyAuth, dashboardRoutes);
 
 // Error handling
 app.use(errorHandler);
