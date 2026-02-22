@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { StatusBadge, getStatusVariant } from '@/components/common/StatusBadge';
 import { PolarBear } from '@/components/common/PolarBear';
 
@@ -27,7 +28,7 @@ export default function LeasesPage() {
           <h1 className="text-2xl font-bold text-gray-900">Leases</h1>
           <p className="mt-1 text-sm text-gray-500">Track every den agreement from start to finish</p>
         </div>
-        <button className="btn-primary">+ New Lease</button>
+        <Link href="/leases/create" className="btn-primary">+ New Lease</Link>
       </div>
 
       {/* Summary */}

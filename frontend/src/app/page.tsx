@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { api } from '@/lib/api';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { OccupancyChart } from '@/components/dashboard/OccupancyChart';
 import { DelinquencyTable } from '@/components/dashboard/DelinquencyTable';
@@ -91,25 +92,24 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    // When API is connected, fetch real data:
-    // async function fetchData() {
-    //   setIsLoading(true);
-    //   try {
-    //     const [overviewRes, delinquencyRes, revenueRes] = await Promise.all([
-    //       api.dashboard.overview(),
-    //       api.dashboard.delinquency(),
-    //       api.dashboard.revenue(),
-    //     ]);
-    //     setOverview(overviewRes.data);
-    //     setDelinquency(delinquencyRes.data);
-    //     setRevenue(revenueRes.data);
-    //   } catch (err) {
-    //     console.error('Failed to load dashboard:', err);
-    //   } finally {
-    //     setIsLoading(false);
-    //   }
-    // }
-    // fetchData();
+    async function fetchData() {
+      setIsLoading(true);
+      try {
+        const [overviewRes, delinquencyRes, revenueRes] = await Promise.all([
+          api.dashboard.overview(),
+          api.dashboard.delinquency(),
+          api.dashboard.revenue(),
+        ]);
+        setOverview(overviewRes.data);
+        setDelinquency(delinquencyRes.data);
+        setRevenue(revenueRes.data);
+      } catch {
+        // Keep demo data on API failure
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchData();
   }, []);
 
   const formatCurrency = (val: string | number) => {

@@ -42,9 +42,28 @@ export const api = {
       return request<{ data: any[]; pagination: any }>(`/properties${qs}`);
     },
     get: (id: string) => request<{ data: any }>(`/properties/${id}`),
-    create: (data: any) => request<{ data: any }>('/properties', { method: 'POST', body: JSON.stringify(data) }),
+    create: (data: any) =>
+      request<{ data: any }>('/properties', { method: 'POST', body: JSON.stringify(data) }),
     update: (id: string, data: any) =>
       request<{ data: any }>(`/properties/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+    delete: (id: string) =>
+      request<{ data: any }>(`/properties/${id}`, { method: 'DELETE' }),
+    units: {
+      list: (propertyId: string, params?: Record<string, string>) => {
+        const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+        return request<{ data: any[] }>(`/properties/${propertyId}/units${qs}`);
+      },
+      create: (propertyId: string, data: any) =>
+        request<{ data: any }>(`/properties/${propertyId}/units`, {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+      update: (propertyId: string, unitId: string, data: any) =>
+        request<{ data: any }>(`/properties/${propertyId}/units/${unitId}`, {
+          method: 'PUT',
+          body: JSON.stringify(data),
+        }),
+    },
   },
   tenants: {
     list: (params?: Record<string, string>) => {
@@ -52,10 +71,49 @@ export const api = {
       return request<{ data: any[]; pagination: any }>(`/tenants${qs}`);
     },
     get: (id: string) => request<{ data: any }>(`/tenants/${id}`),
-    create: (data: any) => request<{ data: any }>('/tenants', { method: 'POST', body: JSON.stringify(data) }),
+    create: (data: any) =>
+      request<{ data: any }>('/tenants', { method: 'POST', body: JSON.stringify(data) }),
+    update: (id: string, data: any) =>
+      request<{ data: any }>(`/tenants/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+    leases: (id: string) => request<{ data: any[] }>(`/tenants/${id}/leases`),
+    createLease: (tenantId: string, data: any) =>
+      request<{ data: any }>(`/tenants/${tenantId}/leases`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
     balance: (id: string) => request<{ data: any }>(`/tenants/${id}/balance`),
   },
   accounting: {
+    accounts: (params?: Record<string, string>) => {
+      const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+      return request<{ data: any[] }>(`/accounting/accounts${qs}`);
+    },
+    journalEntries: {
+      list: (params?: Record<string, string>) => {
+        const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+        return request<{ data: any[]; pagination: any }>(`/accounting/journal-entries${qs}`);
+      },
+      create: (data: any) =>
+        request<{ data: any }>('/accounting/journal-entries', {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+      post: (id: string) =>
+        request<{ data: any }>(`/accounting/journal-entries/${id}/post`, { method: 'POST' }),
+      reverse: (id: string) =>
+        request<{ data: any }>(`/accounting/journal-entries/${id}/reverse`, { method: 'POST' }),
+    },
+    rentCharges: {
+      generate: (data: { period_start: string; period_end: string }) =>
+        request<{ data: any[] }>('/accounting/rent-charges/generate', {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+      list: (params?: Record<string, string>) => {
+        const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+        return request<{ data: any[] }>(`/accounting/rent-charges${qs}`);
+      },
+    },
     payments: {
       record: (data: any) =>
         request<{ data: any }>('/accounting/payments', { method: 'POST', body: JSON.stringify(data) }),
@@ -64,9 +122,69 @@ export const api = {
         return request<{ data: any[] }>(`/accounting/payments${qs}`);
       },
     },
-    rentCharges: {
-      generate: (data: { period_start: string; period_end: string }) =>
-        request<{ data: any[] }>('/accounting/rent-charges/generate', { method: 'POST', body: JSON.stringify(data) }),
+    disbursements: {
+      calculate: (data: any) =>
+        request<{ data: any }>('/accounting/disbursements/calculate', {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+      list: (params?: Record<string, string>) => {
+        const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+        return request<{ data: any[] }>(`/accounting/disbursements${qs}`);
+      },
     },
+    reports: {
+      trialBalance: (params?: Record<string, string>) => {
+        const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+        return request<{ data: any }>(`/accounting/reports/trial-balance${qs}`);
+      },
+      incomeStatement: (params?: Record<string, string>) => {
+        const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+        return request<{ data: any }>(`/accounting/reports/income-statement${qs}`);
+      },
+    },
+  },
+  maintenance: {
+    workOrders: {
+      list: (params?: Record<string, string>) => {
+        const qs = params ? '?' + new URLSearchParams(params).toString() : '';
+        return request<{ data: any[]; pagination: any }>(`/maintenance/work-orders${qs}`);
+      },
+      get: (id: string) => request<{ data: any }>(`/maintenance/work-orders/${id}`),
+      create: (data: any) =>
+        request<{ data: any }>('/maintenance/work-orders', {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+      update: (id: string, data: any) =>
+        request<{ data: any }>(`/maintenance/work-orders/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify(data),
+        }),
+      addComment: (id: string, data: any) =>
+        request<{ data: any }>(`/maintenance/work-orders/${id}/comments`, {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+    },
+    vendors: {
+      list: () => request<{ data: any[] }>('/maintenance/vendors'),
+      create: (data: any) =>
+        request<{ data: any }>('/maintenance/vendors', {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }),
+    },
+  },
+  apiKeys: {
+    list: (userId?: string) => {
+      const qs = userId ? `?user_id=${userId}` : '';
+      return request<{ data: any[] }>(`/api-keys${qs}`);
+    },
+    create: (data: any) =>
+      request<{ data: any }>('/api-keys', { method: 'POST', body: JSON.stringify(data) }),
+    revoke: (id: string) =>
+      request<{ data: any }>(`/api-keys/${id}`, { method: 'DELETE' }),
+    usage: (id: string) => request<{ data: any }>(`/api-keys/${id}/usage`),
   },
 };

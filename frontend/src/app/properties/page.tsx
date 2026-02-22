@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { api } from '@/lib/api';
 import { StatusBadge, getStatusVariant } from '@/components/common/StatusBadge';
 import { PolarBear } from '@/components/common/PolarBear';
 
@@ -162,7 +164,7 @@ function PropertyCard({ property }: { property: Property }) {
   const occupancyRate = Math.round((property.occupiedUnits / property.totalUnits) * 100);
 
   return (
-    <div className="card-hover flex flex-col gap-4">
+    <Link href={`/properties/${property.id}`} className="card-hover flex flex-col gap-4 cursor-pointer">
       {/* Header row: name + type badge */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -236,7 +238,7 @@ function PropertyCard({ property }: { property: Property }) {
           {formatCurrency(property.monthlyRent)}
         </span>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -252,10 +254,10 @@ function EmptyState() {
           Add your first property to start managing your portfolio.
         </p>
       </div>
-      <button className="btn-primary mt-6 gap-2">
+      <Link href="/properties/create" className="btn-primary mt-6 gap-2">
         <PlusIcon />
         Add Your First Property
-      </button>
+      </Link>
     </div>
   );
 }
@@ -263,7 +265,29 @@ function EmptyState() {
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function PropertiesPage() {
-  const [properties] = useState<Property[]>(DEMO_PROPERTIES);
+  const [properties, setProperties] = useState<Property[]>(DEMO_PROPERTIES);
+
+  useEffect(() => {
+    async function fetchProperties() {
+      try {
+        const res = await api.properties.list();
+        if (res.data && res.data.length > 0) {
+          setProperties(res.data.map((p: any) => ({
+            id: p.id,
+            name: p.name,
+            address: [p.address_street, p.address_city, p.address_province, p.address_postal_code].filter(Boolean).join(', '),
+            type: p.property_type,
+            totalUnits: p.total_units || 0,
+            occupiedUnits: p.occupied_units || 0,
+            vacantUnits: p.vacant_units || 0,
+            maintenanceUnits: p.maintenance_units || 0,
+            monthlyRent: p.monthly_rent || 0,
+          })));
+        }
+      } catch { /* keep demo data on API failure */ }
+    }
+    fetchProperties();
+  }, []);
 
   const totalUnits = properties.reduce((sum, p) => sum + p.totalUnits, 0);
   const totalRent = properties.reduce((sum, p) => sum + p.monthlyRent, 0);
@@ -278,10 +302,10 @@ export default function PropertiesPage() {
             Your portfolio at a glance - the bear necessities!
           </p>
         </div>
-        <button className="btn-primary gap-2">
+        <Link href="/properties/create" className="btn-primary gap-2">
           <PlusIcon />
           Add Property
-        </button>
+        </Link>
       </div>
 
       {/* Summary bar */}

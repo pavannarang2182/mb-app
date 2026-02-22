@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Link from 'next/link';
 import { StatusBadge, getStatusVariant } from '@/components/common/StatusBadge';
 import { PolarBear } from '@/components/common/PolarBear';
 
@@ -280,10 +281,10 @@ function EmptyState() {
           All caught up! Create a new work order when something needs attention.
         </p>
       </div>
-      <button className="btn-primary mt-6 gap-2">
+      <Link href="/maintenance/create" className="btn-primary mt-6 gap-2">
         <PlusIcon />
         New Work Order
-      </button>
+      </Link>
     </div>
   );
 }
@@ -296,7 +297,7 @@ function WorkOrderCard({ order }: { order: WorkOrder }) {
     : order.property;
 
   return (
-    <div className="card-hover flex flex-col gap-4">
+    <Link href={`/maintenance/${order.id}`} className="card-hover flex flex-col gap-4 cursor-pointer">
       {/* Header: priority badge + category */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -369,7 +370,7 @@ function WorkOrderCard({ order }: { order: WorkOrder }) {
           {formatCurrency(order.estimatedCost)}
         </span>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -417,10 +418,10 @@ export default function MaintenancePage() {
             Fixing things faster than a polar bear catches fish
           </p>
         </div>
-        <button className="btn-primary gap-2">
+        <Link href="/maintenance/create" className="btn-primary gap-2">
           <PlusIcon />
           New Work Order
-        </button>
+        </Link>
       </div>
 
       {/* Summary Stats */}

@@ -1,6 +1,8 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import Link from 'next/link';
+import { api } from '@/lib/api';
 import { StatusBadge, getStatusVariant } from '@/components/common/StatusBadge';
 import { PolarBear } from '@/components/common/PolarBear';
 
@@ -214,10 +216,10 @@ function EmptyState() {
           Add your first tenant to start managing your community.
         </p>
       </div>
-      <button className="btn-primary mt-6 gap-2">
+      <Link href="/tenants/create" className="btn-primary mt-6 gap-2">
         <PlusIcon />
         Add Your First Tenant
-      </button>
+      </Link>
     </div>
   );
 }
@@ -225,7 +227,30 @@ function EmptyState() {
 // -- Page ---------------------------------------------------------------------
 
 export default function TenantsPage() {
-  const [tenants] = useState<Tenant[]>(DEMO_TENANTS);
+  const [tenants, setTenants] = useState<Tenant[]>(DEMO_TENANTS);
+
+  useEffect(() => {
+    async function fetchTenants() {
+      try {
+        const res = await api.tenants.list();
+        if (res.data && res.data.length > 0) {
+          setTenants(res.data.map((t: any) => ({
+            id: t.id,
+            name: `${t.first_name} ${t.last_name}`,
+            email: t.email,
+            phone: t.phone || '',
+            unit_number: t.unit_number || null,
+            property_name: t.property_name || null,
+            status: t.status,
+            lease_end: t.lease_end || null,
+            monthly_rent: t.monthly_rent ? Number(t.monthly_rent) : null,
+            outstanding_balance: t.outstanding_balance ? Number(t.outstanding_balance) : null,
+          })));
+        }
+      } catch { /* keep demo data */ }
+    }
+    fetchTenants();
+  }, []);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
 
@@ -264,10 +289,10 @@ export default function TenantsPage() {
             Every bear... tenant deserves a warm den
           </p>
         </div>
-        <button className="btn-primary gap-2">
+        <Link href="/tenants/create" className="btn-primary gap-2">
           <PlusIcon />
           Add Tenant
-        </button>
+        </Link>
       </div>
 
       {/* Summary Stats */}
@@ -435,10 +460,10 @@ export default function TenantsPage() {
 
                     {/* Actions */}
                     <td className="px-4 py-3 text-right">
-                      <button className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900">
+                      <Link href={`/tenants/${tenant.id}`} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900">
                         <EyeIcon />
                         View
-                      </button>
+                      </Link>
                     </td>
                   </tr>
                 ))}
